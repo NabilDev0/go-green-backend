@@ -1,10 +1,11 @@
 from django.contrib import admin
+from unfold.admin import ModelAdmin
 
 from .models import TrainingField, Program
 
 
 @admin.register(TrainingField)
-class TrainingFieldAdmin(admin.ModelAdmin):
+class TrainingFieldAdmin(ModelAdmin):
     list_display = (
         "title",
         "slug",
@@ -26,9 +27,14 @@ class TrainingFieldAdmin(admin.ModelAdmin):
         "is_published",
     )
 
+    ordering = (
+        "order",
+        "id",
+    )
+
 
 @admin.register(Program)
-class ProgramAdmin(admin.ModelAdmin):
+class ProgramAdmin(ModelAdmin):
     list_display = (
         "title",
         "field",
@@ -58,4 +64,9 @@ class ProgramAdmin(admin.ModelAdmin):
 
     autocomplete_fields = (
         "field",
+    )
+
+    ordering = (
+        "-start_date",
+        "-created_at",
     )

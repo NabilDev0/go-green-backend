@@ -33,6 +33,7 @@ ALLOWED_HOSTS = []
 INSTALLED_APPS = [
     "unfold",
     "modeltranslation",
+    "solo",
 
     "content.apps.ContentConfig",
     "programs.apps.ProgramsConfig",
@@ -51,6 +52,12 @@ INSTALLED_APPS = [
 
     "inquiries",
 ]
+
+UNFOLD = {
+    "SITE_TITLE": "Go Green Admin",
+    "SITE_HEADER": "Go Green",
+    "SITE_SYMBOL": "eco",
+}
 
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
