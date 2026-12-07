@@ -19,3 +19,31 @@ class SiteSettings(SingletonModel):
 
     def __str__(self):
         return "Site settings"
+
+
+class Section(models.Model):
+    SECTION_KEYS = [
+        ("hero", "Hero"),
+        ("about", "About"),
+        ("vision", "Vision"),
+        ("mission", "Mission"),
+    ]
+
+    key = models.SlugField(
+        unique=True,
+        choices=SECTION_KEYS,
+    )
+
+    title = models.CharField(max_length=200)
+    body = models.TextField(blank=True)
+    image = models.ImageField(
+        upload_to="sections/",
+        blank=True,
+    )
+    is_published = models.BooleanField(default=True)
+
+    class Meta:
+        ordering = ["key"]
+
+    def __str__(self):
+        return self.title or self.key
