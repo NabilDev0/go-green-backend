@@ -47,3 +47,33 @@ class Section(models.Model):
 
     def __str__(self):
         return self.title or self.key
+
+
+class ListItem(models.Model):
+    KIND_CHOICES = [
+        ("objective", "Objective"),
+        ("value", "Value"),
+        ("principle", "Principle"),
+    ]
+    # The kind field lets one model represent three types of content
+    kind = models.CharField(
+        max_length=20,
+        choices=KIND_CHOICES,
+    )
+
+    title = models.CharField(
+        max_length=200,
+        blank=True,
+    )
+
+    text = models.TextField()
+
+    order = models.PositiveIntegerField(default=0)
+
+    is_published = models.BooleanField(default=True)
+
+    class Meta:
+        ordering = ["kind", "order", "id"]
+
+    def __str__(self):
+        return self.title or self.text[:60]
