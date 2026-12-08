@@ -46,6 +46,9 @@ INSTALLED_APPS = [
     "modeltranslation",
     "solo",
 
+    "cloudinary_storage",
+    "cloudinary",
+
     "content.apps.ContentConfig",
     "programs.apps.ProgramsConfig",
 
@@ -245,3 +248,39 @@ if not DEBUG:
     SECURE_HSTS_SECONDS = 31536000
     SECURE_HSTS_INCLUDE_SUBDOMAINS = True
     SECURE_CONTENT_TYPE_NOSNIFF = True
+
+CLOUDINARY_URL = config(
+    "CLOUDINARY_URL",
+    default="",
+)
+
+if CLOUDINARY_URL:
+    STORAGES = {
+        "default": {
+            "BACKEND": (
+                "cloudinary_storage.storage."
+                "MediaCloudinaryStorage"
+            ),
+        },
+        "staticfiles": {
+            "BACKEND": (
+                "whitenoise.storage."
+                "CompressedManifestStaticFilesStorage"
+            ),
+        },
+    }
+else:
+    STORAGES = {
+        "default": {
+            "BACKEND": (
+                "django.core.files.storage."
+                "FileSystemStorage"
+            ),
+        },
+        "staticfiles": {
+            "BACKEND": (
+                "whitenoise.storage."
+                "CompressedManifestStaticFilesStorage"
+            ),
+        },
+    }
