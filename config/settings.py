@@ -46,9 +46,6 @@ INSTALLED_APPS = [
     "modeltranslation",
     "solo",
 
-    "cloudinary_storage",
-    "cloudinary",
-
     "content.apps.ContentConfig",
     "programs.apps.ProgramsConfig",
 
@@ -269,8 +266,8 @@ if CLOUDINARY_URL:
         },
         "staticfiles": {
             "BACKEND": (
-                "django.contrib.staticfiles.storage."
-                "StaticFilesStorage"
+                "whitenoise.storage."
+                "CompressedStaticFilesStorage"
             ),
         },
     }
@@ -284,8 +281,13 @@ else:
         },
         "staticfiles": {
             "BACKEND": (
-                "django.contrib.staticfiles.storage."
-                "StaticFilesStorage"
+                "whitenoise.storage."
+                "CompressedStaticFilesStorage"
             ),
         },
     }
+
+# Compatibility setting for older storage checks.
+STATICFILES_STORAGE = (
+    "whitenoise.storage.CompressedStaticFilesStorage"
+)
