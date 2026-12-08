@@ -1,6 +1,7 @@
 from django.contrib import admin
 from solo.admin import SingletonModelAdmin
 from unfold.admin import ModelAdmin
+from modeltranslation.admin import TabbedTranslationAdmin
 
 from .models import SiteSettings, Section, ListItem
 
@@ -9,6 +10,7 @@ from .models import SiteSettings, Section, ListItem
 class SiteSettingsAdmin(
     ModelAdmin,
     SingletonModelAdmin,
+    TabbedTranslationAdmin,
 ):
     fieldsets = (
         (
@@ -44,7 +46,9 @@ class SiteSettingsAdmin(
 
 
 @admin.register(Section)
-class SectionAdmin(ModelAdmin):
+class SectionAdmin(ModelAdmin,
+                   TabbedTranslationAdmin,
+                   ):
     list_display = (
         "key",
         "title",
@@ -63,7 +67,8 @@ class SectionAdmin(ModelAdmin):
 
 
 @admin.register(ListItem)
-class ListItemAdmin(ModelAdmin):
+class ListItemAdmin(ModelAdmin,
+                    TabbedTranslationAdmin,):
     list_display = (
         "kind",
         "title",

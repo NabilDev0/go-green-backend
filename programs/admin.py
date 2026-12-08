@@ -1,11 +1,13 @@
 from django.contrib import admin
 from unfold.admin import ModelAdmin
+from modeltranslation.admin import TabbedTranslationAdmin
 
 from .models import TrainingField, Program
 
 
 @admin.register(TrainingField)
-class TrainingFieldAdmin(ModelAdmin):
+class TrainingFieldAdmin(ModelAdmin,
+                         TabbedTranslationAdmin,):
     list_display = (
         "title",
         "slug",
@@ -34,7 +36,9 @@ class TrainingFieldAdmin(ModelAdmin):
 
 
 @admin.register(Program)
-class ProgramAdmin(ModelAdmin):
+class ProgramAdmin(
+        ModelAdmin,
+        TabbedTranslationAdmin,):
     list_display = (
         "title",
         "field",
