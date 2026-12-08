@@ -251,7 +251,7 @@ if not DEBUG:
 
 
 STATICFILES_STORAGE = (
-    "whitenoise.storage.CompressedManifestStaticFilesStorage"
+    "django.contrib.staticfiles.storage.StaticFilesStorage"
 )
 
 CLOUDINARY_URL = config(
@@ -269,8 +269,8 @@ if CLOUDINARY_URL:
         },
         "staticfiles": {
             "BACKEND": (
-                "whitenoise.storage."
-                "CompressedManifestStaticFilesStorage"
+                "django.contrib.staticfiles.storage."
+                "StaticFilesStorage"
             ),
         },
     }
@@ -284,8 +284,8 @@ else:
         },
         "staticfiles": {
             "BACKEND": (
-                "whitenoise.storage."
-                "CompressedManifestStaticFilesStorage"
+                "django.contrib.staticfiles.storage."
+                "StaticFilesStorage"
             ),
         },
     }
