@@ -37,6 +37,11 @@ urlpatterns = [
 
     path(
         "api/",
+        include("admin_api.urls")
+    ),
+
+    path(
+        "api/",
         include("content.urls"),
     ),
 

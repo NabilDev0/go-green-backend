@@ -48,6 +48,7 @@ INSTALLED_APPS = [
 
     "content.apps.ContentConfig",
     "programs.apps.ProgramsConfig",
+    "admin_api.apps.AdminApiConfig",
 
     'django.contrib.admin',
     'django.contrib.auth',
@@ -58,6 +59,7 @@ INSTALLED_APPS = [
 
     "corsheaders",
     "rest_framework",
+    "rest_framework.authtoken",
     "django_filters",
     "drf_spectacular",
 
